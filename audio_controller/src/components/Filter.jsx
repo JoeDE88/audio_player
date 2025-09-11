@@ -1,6 +1,19 @@
+import { useContext } from "react"
+import { CTX } from "../context/Store"
 
-export default function Filter({ change, settings, changeType }) {
-    let { frequency, detune, Q, gain, type } = settings
+export default function Filter() {
+    const [appState, updateState] = useContext(CTX)
+    let { frequency, detune, Q, gain, type } = appState.filterSettings
+
+    function change(e){
+        let {id, value} = e.target;
+        updateState({type: 'CHANGE_FILTER', payload: {id, value}})
+    }
+
+    function changeType(e){
+        let {id} = e.target;
+        updateState({type: 'CHANGE_FILTER_TYPE', payload: {id}})
+    }
 
     return (
         <div className="control">

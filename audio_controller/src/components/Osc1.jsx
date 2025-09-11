@@ -1,9 +1,28 @@
-export default function Osc1({ changeSettings, settings, changeType }) {
-    let { type, frequency, detune } = settings
+import { useContext } from "react"
+import { CTX } from "../context/Store"
+
+export default function Osc1() {
+    const [appState, updateState] = useContext(CTX)
+
+    let { type, frequency, detune } = appState.osc1Settings
+
+    function changeSettings(e) {
+        let { id, value } = e.target;
+        updateState({ type: 'CHANGE_OSC1', payload: { id, value } })
+    }
+
+    function changeType(e) {
+        let { id } = e.target;
+        updateState({ type: 'CHANGE_OSC1_TYPE', payload: { id } })
+    }
 
     return (
         <div className="control">
             <h1>Osc 1</h1>
+            <div>
+                <button onClick={() => updateState({type:'START_OSC'})}>Start</button>
+                <button onClick={() => updateState({type:'STOP_OSC'})}>Stop</button>
+            </div>
             <div className="range">
                 <div className="param">
                     <h3>frequency</h3>
