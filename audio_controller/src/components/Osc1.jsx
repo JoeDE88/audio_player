@@ -4,7 +4,7 @@ import { CTX } from "../context/Store"
 export default function Osc1() {
     const [appState, updateState] = useContext(CTX)
 
-    let { type, frequency, detune } = appState.osc1Settings
+    let { type, detune } = appState.osc1Settings
 
     function changeSettings(e) {
         let { id, value } = e.target;
@@ -19,18 +19,10 @@ export default function Osc1() {
     return (
         <div className="control">
             <h1>Osc 1</h1>
-            <div>
-                <button onClick={() => updateState({type:'START_OSC'})}>Start</button>
-                <button onClick={() => updateState({type:'STOP_OSC'})}>Stop</button>
-            </div>
             <div className="range">
                 <div className="param">
-                    <h3>frequency</h3>
-                    <input value={frequency} onChange={changeSettings} type="range" id="frequency" max='5000' orient='vertical' />
-                </div>
-                <div className="param">
                     <h3>detune</h3>
-                    <input value={detune} onChange={changeSettings} type="range" id="detune" max='100' orient='vertical' />
+                    <input value={detune} onChange={changeSettings} type="range" id="detune" max='100'/>
                 </div>
             </div>
             <div className="param">

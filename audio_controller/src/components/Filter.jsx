@@ -21,19 +21,19 @@ export default function Filter() {
             <div className="range">
                 <div className="params">
                     <h3>frequency</h3>
-                    <input value={frequency} onChange={change} type="range" id="frequency" max='10000' orient='vertical' />
+                    <input value={frequency} onChange={change} type="range" id="frequency" max='10000'/>
                 </div>
                 <div className="params">
                     <h3>detune</h3>
-                    <input value={detune} onChange={change} type="range" id="detune" orient='vertical' />
+                    <input value={detune} onChange={change} type="range" id="detune"/>
                 </div>
                 <div className="params">
                     <h3>Q</h3>
-                    <input value={Q} onChange={change} type="range" id="Q" max='10' orient='vertical' disabled={type === 'lowshelf' || type === 'highshelf'} />
+                    <input value={Q} onChange={change} type="range" id="Q" max='10' disabled={type === 'lowshelf' || type === 'highshelf'} />
                 </div>
                 <div className="params">
                     <h3>gain</h3>
-                    <input value={gain} onChange={change} type="range" id="gain" max='10' orient='vertical' disabled={type === 'lowpass' || type === 'highpass'} />
+                    <input value={gain} onChange={change} type="range" id="gain" max='10' disabled={type === 'lowpass' || type === 'highpass'} />
                 </div>
             </div>
             <div className="param">

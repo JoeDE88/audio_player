@@ -7,15 +7,11 @@ let actx = new AudioContext();
 // audio output defined:
 let out = actx.destination;
 
-// oscillator and gain created:
-let osc1 = actx.createOscillator();
 let gain1 = actx.createGain();
+gain1.gain.value = 0.2
 
 // creating filter
 let filter = actx.createBiquadFilter()
-
-// oscillator connected to gain:
-osc1.connect(gain1);
 
 // once filter is created, gain1 connects to filter and filter connects to out:
 gain1.connect(filter)
@@ -30,7 +26,7 @@ export function reducer(state, action) {
     let { id, value, note, freq } = action.payload || {};
     switch (action.type) {
         case 'MAKE_OSC':
-            const newOsc = new Osc(actx, 'sawtooth', freq, 0, null, gain1)
+            const newOsc = new Osc(actx, state.osc1Settings.type, freq, state.osc1Settings.detune, state.envelope, gain1)
             nodes.push(newOsc)
             return {...state}
         case 'KILL_OSC':
@@ -45,17 +41,9 @@ export function reducer(state, action) {
             nodes = newNodes
             console.log('kill osc note and freq', note, freq);
             return {...state}
-        case 'START_OSC':
-            osc1.start()
-            return { ...state};
-        case 'STOP_OSC':
-            osc1.stop()
-            return { ...state };
         case 'CHANGE_OSC1':
-            osc1[id].value = value
             return { ...state, osc1Settings: { ...state.osc1Settings, [id]: value } }
         case 'CHANGE_OSC1_TYPE':
-            osc1.type = id;
             return { ...state, osc1Settings: { ...state.osc1Settings, type: id } }
         case 'CHANGE_FILTER':
             filter[id].value = value;
@@ -63,6 +51,8 @@ export function reducer(state, action) {
         case 'CHANGE_FILTER_TYPE':
             filter.type = id;
             return { ...state, filterSettings: { ...state.filterSettings, type: id } }
+        case 'CHANGE_ADSR':
+            return {...state, envelope: {...state.envelope, [id]: Number(value)}}
         default:
             console.log('reducer error. action: ', action);
             return { ...state };
@@ -72,9 +62,8 @@ export function reducer(state, action) {
 export default function Store(props) {
     const stateHook = React.useReducer(reducer, {
         osc1Settings: {
-            frequency: osc1.frequency.value,
-            detune: osc1.detune.value,
-            type: osc1.type
+            detune: 0,
+            type: 'sine'
         },
         filterSettings: {
             frequency: filter.frequency.value,
@@ -82,6 +71,12 @@ export default function Store(props) {
             type: filter.type,
             Q: filter.Q.value,
             gain: filter.gain.value
+        },
+        envelope: {
+            attack: 0.005,
+            decay: 0.1,
+            sustain: 0.6,
+            release: 0.1
         }
     })
     return <CTX.Provider value={stateHook}>{props.children}</CTX.Provider>
