@@ -8,18 +8,25 @@ export default function Keyboard() {
     useEffect(()=>{
         var keyboard = new QwertyHancock({
             id: 'keyboard',
-            width: 600,
-            height: 70,
+            width: 617,
+            height: 150,
             octaves: 2,
             startNote: 'C4',
             whiteNotesColour: 'white',
             blackNotesColour: 'black',
             hoverColour: '#f3e939'
         })
+        keyboard.keyDown = (note,freq) => {
+          updateState({type:'MAKE_OSC', payload: {note, freq}})
+        }
+        keyboard.keyUp = (note,freq) => {
+          updateState({type:'KILL_OSC', payload: {note, freq}})
+        }
+        
     },[])
 
   return (
-    <div>
+    <div className='keyboard'>
         <div id="keyboard"></div>
     </div>
   )

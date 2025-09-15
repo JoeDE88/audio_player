@@ -1,4 +1,5 @@
 import React from "react";
+import Osc from './Osc'
 
 // new AudioContext instance started:
 let actx = new AudioContext();
@@ -23,9 +24,27 @@ filter.connect(out)
 const CTX = React.createContext()
 export { CTX };
 
+let nodes = [];
+
 export function reducer(state, action) {
-    let { id, value } = action.payload || {};
+    let { id, value, note, freq } = action.payload || {};
     switch (action.type) {
+        case 'MAKE_OSC':
+            const newOsc = new Osc(actx, 'sawtooth', freq, 0, null, gain1)
+            nodes.push(newOsc)
+            return {...state}
+        case 'KILL_OSC':
+            let newNodes = []
+            nodes.forEach(node => {
+                if(Math.round(node.osc.frequency.value) === Math.round(freq)){
+                    node.stop()
+                } else {
+                    newNodes.push(node)
+                }
+            })
+            nodes = newNodes
+            console.log('kill osc note and freq', note, freq);
+            return {...state}
         case 'START_OSC':
             osc1.start()
             return { ...state};
